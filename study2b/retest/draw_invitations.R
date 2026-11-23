@@ -22,7 +22,7 @@
 # Run from anywhere (arguments are key=value; they override the settings below):
 #   Rscript study2b/retest/draw_invitations.R main="C:/path/prolific_export_main.csv" \
 #     pilot="C:/path/prolific_export_pilot.csv" seed=<integer> out="C:/path/outside/repo"
-# Optional: n=400 (the number to draw), overwrite=TRUE (replace this date's files).
+# Optional: pilot=<csv> (only if the pilot was a separate Prolific study; Study 2b's was not), n=400 (the number to draw), overwrite=TRUE (replace this date's files).
 #
 # Writes, to `out`:
 #   retest_allowlist_<YYYYMMDD>.txt  the drawn ids on one line, comma-separated, sorted
@@ -67,8 +67,12 @@ for (a in args) {
 ## Checks on the settings ---------
 if (is.na(SEED)) stop("A seed is required: seed=<integer>. It is printed and logged, and goes into the registration.", call. = FALSE)
 if (is.na(N_DRAW) || N_DRAW < 1) stop("n must be a positive whole number.", call. = FALSE)
-for (f in c(main = MAIN_CSV, pilot = PILOT_CSV)) {
-  if (is.na(f) || !nzchar(f)) stop("Both exports are required: main=<csv> and pilot=<csv>.", call. = FALSE)
+# The pilot is optional: Study 2b's pilot ran on the same Prolific posting as the main
+# sample (13 Nov, then the remaining places opened on 15 Nov), so one export holds both.
+# Pass pilot= only if a pilot was posted as a separate Prolific study.
+HAS_PILOT <- !is.na(PILOT_CSV) && nzchar(PILOT_CSV)
+if (is.na(MAIN_CSV) || !nzchar(MAIN_CSV)) stop("The study's export is required: main=<csv> (pilot=<csv> only if the pilot was a separate Prolific study).", call. = FALSE)
+for (f in c(MAIN_CSV, if (HAS_PILOT) PILOT_CSV)) {
   if (!file.exists(f)) stop("Input file not found: ", f, call. = FALSE)
 }
 if (is.na(OUT_DIR) || !nzchar(OUT_DIR)) stop("An output directory is required: out=<directory outside the repo>.", call. = FALSE)
@@ -125,7 +129,7 @@ read_export <- function(path, label) {
 }
 
 main  <- read_export(MAIN_CSV, "main")
-pilot <- read_export(PILOT_CSV, "pilot")
+pilot <- if (HAS_PILOT) read_export(PILOT_CSV, "pilot") else NULL
 all_rows <- dplyr::bind_rows(main, pilot)
 
 # Keep approved ---------
@@ -179,7 +183,7 @@ log_lines <- c(
   paste0("rng: ", paste(RNGkind(), collapse = " / ")),
   paste0("r_version: ", R.version.string),
   paste0("input_main: ", basename(MAIN_CSV), "  md5 ", unname(tools::md5sum(MAIN_CSV))),
-  paste0("input_pilot: ", basename(PILOT_CSV), "  md5 ", unname(tools::md5sum(PILOT_CSV))),
+  paste0("input_pilot: ", if (HAS_PILOT) paste0(basename(PILOT_CSV), "  md5 ", unname(tools::md5sum(PILOT_CSV))) else "none (pilot on the main posting)"),
   paste0("rows_in_main: ", get_n(rows_in, "main")),
   paste0("rows_in_pilot: ", get_n(rows_in, "pilot")),
   paste0("approved_main: ", get_n(appr_in, "main")),
