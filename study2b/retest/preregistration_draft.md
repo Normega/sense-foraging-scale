@@ -1,6 +1,6 @@
 # Sense Foraging Scale, Study 2b follow-up: retest reliability and replacement statements for U4
 
-DRAFT, 20 November 2026. Not filed. To be filed on OSF (Preregistration template, linked to osf.io/d4a5u) before any invitation is sent. `[AT FILING]` marks what is filled in at filing.
+FILED on OSF on 23 November 2026 as osf.io/cjgv8 (linked to osf.io/d4a5u). The filed registration is authoritative; this file is the text it was filed from, and the authors and invitation seed are given there.
 
 ## 1. Study information
 
@@ -147,13 +147,36 @@ Settings throughout are Study 2b's:
 - **R5b:** a two-group model of the 8 at the second session (vignette vs no-vignette arm), configural, thresholds, loadings, by the H8 rule with partial invariance allowed.
 - **Also reported, not tested:** the H1 rule's fit in each arm; the arm difference in the 8's ICC with a bootstrap CI; the arm difference in the agreement factor's mean.
 
+### Transformations
+- **"Prefer not to answer"** is set to missing before anything else.
+- **Reverse-keyed statements** are scored 7 − x for observed scores (the 8's, the 7's, the 8 with a replacement). In the factor models they enter unrecoded, with negative loadings, as in Study 2b; keyed loadings are reported with the sign reversed.
+- **C9 for R4** enters unreversed (scored toward vigilance), as stated in R4a–c.
+- **Scores** are the mean of the answered items, under the minimum-answered rules in Section 4. FFMQ Observing is the mean of its three items on its 1–5 scale, at both occasions.
+- **Sparse categories:** in the ordinal models, a response category with fewer than five answers at either occasion (R2) or in either arm (R5b) is merged with its neighbour toward the centre, the same merge applied to both occasions or arms.
+- **R5a's standardization:** the arm coefficient is divided by the SD of the first-session observed score of the 8.
+- **Interval:** days between the starts of the two sessions (each session's first step entry, as in Study 2b), counted as whole calendar days (UTC dates).
+- **Attention checks:** each is scored pass or fail against its instructed answer ("Agree" for Study 2b's check, "Disagree" for the candidates' check).
+- No other transformation (no winsorizing, no log or rank transforms, no outlier removal).
+
 ### Inference criteria
 95% CIs as stated for each hypothesis (90% for R5a's equivalence test). No correction across R1–R5, which test different questions. Within R4a, both comparisons must hold.
 
 ### Data exclusion
-- **Excluded:** staff tests; participants excluded from Study 2b's analyses; participants who did not submit the second session's scale; participants failing both of the second session's attention checks.
-- **Flagged and kept:** intervals outside 14–21 days. A sensitivity analysis leaves them out.
-- **Rule for every participant:** each questionnaire's first complete submission is used. Exclusions at the first occasion are Study 2b's.
+- **Included:** every invited Study 2b participant who opened the follow-up session (entered a step or submitted a questionnaire). A follow-up session that was created but never opened is counted in the participant flow and not analysed.
+- **Excluded, in this order, each counted in the participant flow:**
+  1. staff test enrollments;
+  2. participants Study 2b excluded from its analyses (not in its analysable sample), so the first-occasion sample is Study 2b's;
+  3. participants who did not submit the second session's scale;
+  4. participants failing both of the second session's attention checks (the scale's, answer "Agree"; the candidates', answer "Disagree"). A check not reached counts as not failed, as in Study 2b.
+- **Flagged and kept:**
+  - an interval outside 14–21 days. A sensitivity analysis leaves these participants out and reports its decisions beside the primary ones;
+  - failing one of the two attention checks.
+- **Submissions:**
+  - each questionnaire's first complete submission, by the server's clock, is used;
+  - a later re-entry never replaces it;
+  - a row the platform flags as a double submission (a byte-identical copy within 5 seconds) is dropped.
+- **Partial sessions:** a participant who submitted the scale but stopped before a later questionnaire is kept. They are missing from analyses that need the later questionnaire.
+- **No other exclusions:** none on completion time, response patterns or outliers.
 
 ### Missing data
 Pairwise in the models; the observed-score rules above for scores.

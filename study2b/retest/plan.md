@@ -1,6 +1,6 @@
 # Study 2b follow-up: retest and U4 replacement candidates (plan)
 
-Draft 18 November 2026; design settled 20 November (option B, below). The registration text is in `preregistration_draft.md`, beside this file. In the paper this is the follow-up to Study 3.
+Draft 18 November 2026; design settled 20 November (option B, below); registered 23 November as osf.io/cjgv8. The registration text is in `preregistration_draft.md`, beside this file. In the paper this is the follow-up to Study 3.
 
 ## Purpose
 
@@ -28,7 +28,7 @@ The retest interval is 14–21 days from each person's Study 2b session; Study 2
 | Date | Step |
 |---|---|
 | 20–23 Nov | Build the candidate questionnaire, the introduction-only instrument and the follow-up session; Norm reviews it on dev.radlab.zone. Write the analysis code against simulated data. |
-| 24–26 Nov | File the registration on OSF, linked to osf.io/d4a5u. |
+| 23 Nov | Filed on OSF as osf.io/cjgv8, linked to osf.io/d4a5u (done). |
 | 28 Nov | Norm draws the invitation sample (seeded script on the Prolific exports) and builds the allowlist. |
 | 29 Nov | Soft launch: the first 20 completions are checked in permuted mode (counts, times, crashes, the attention checks, both arms reached). Then open the rest. |
 | 6 Dec | Close: day 21 for the main sample. |
