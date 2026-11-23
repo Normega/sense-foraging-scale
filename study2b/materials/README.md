@@ -15,6 +15,8 @@ and below.
 | File | Measure | Source |
 |---|---|---|
 | `sf2-ffmq15.json` | FFMQ-15 | Gu et al. (2016) |
+| `sf2b-ffmq-observing.json` | FFMQ-15, Observing items only (follow-up) | Gu et al. (2016) |
+| `sf2b-retest-practice.json` | One question on starting, stopping or changing a regular practice since the first session (No / Started / Stopped / Changed how often, plus the platform's "Prefer not to answer"). Own wording, kept. |
 | `sf2b-maia2-brief.json` | Brief MAIA-2 | Rogowska, Tataruch & Klimowska (2023); MAIA-2 items (Mehling et al., 2018) |
 | `sf2-sbi-moment.json` | SBI, Savoring the Moment subscale | Bryant (2003) |
 | `sf2-bfi2-om.json` | BFI-2, Open-Mindedness domain | Soto & John (2017) |
@@ -35,3 +37,14 @@ Purely numeric labels (such as "2" on a 1-7 scale) are kept. The attention check
 The project's own materials keep their wording: the scale (`sf2b-scale.json`), the trial statements (`sf2b-end.json`),
 the vignettes (`sf2b-vignettes.json`), the pause (`sf2b-pause.json`), the background questions (`sf-background.json`)
 and the past-week items (`sf2-past-week.json`). The life-satisfaction face scale is a platform activity, not a file here.
+
+## Follow-up session (retest)
+
+Four definitions for the Study 2b follow-up (`study2b/retest/plan.md`, `preregistration_draft.md`). Its session also
+re-administers `sf2b-vignettes.json` (vignette arm only) and `sf2b-scale.json` unchanged.
+
+| File | What it is |
+|---|---|
+| `sf2b-retest-intro.json` | The introduction alone, for the no-vignette arm: `sf2b-vignettes.json`'s name and `instructions`, character-identical, on the same instructions card, and one empty page, so "Begin" ends the step. Collects nothing. |
+| `sf2b-retest-candidates.json` | The ten candidate statements `sfr_01`-`sfr_10` (C1-C10, Appendix A) and one attention check (`sfr_attn_disagree`, correct value 2), on one page, in a seeded per-participant order (`interleave`, recorded with the answers as `_order`). Own wording, kept. |
+| `sf2b-ffmq-observing.json` | FFMQ-15 Observing's three items (`ffmq_01`, `ffmq_06`, `ffmq_11`), same ids, values and scale as `sf2-ffmq15.json`. Wording withheld (table above); the platform copy is built from the live `sf2-ffmq15` definition, so the wording is unchanged. |

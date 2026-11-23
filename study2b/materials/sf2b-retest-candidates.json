@@ -1,0 +1,506 @@
+{
+  "slug": "sf2b-retest-candidates",
+  "name": "How you pay attention",
+  "questionnaire_type": "composable",
+  "instructions": "In general, how much do you agree with each statement? There are no right or wrong answers.",
+  "pages": [
+    {
+      "id": "sfr_p1",
+      "components": [
+        {
+          "id": "sfr_01",
+          "type": "likert",
+          "question": "Ordinary sights and sounds hold little interest for me",
+          "scale": [
+            {
+              "value": 1,
+              "label": "Strongly disagree"
+            },
+            {
+              "value": 2,
+              "label": "Disagree"
+            },
+            {
+              "value": 3,
+              "label": "Mildly disagree"
+            },
+            {
+              "value": 4,
+              "label": "Mildly agree"
+            },
+            {
+              "value": 5,
+              "label": "Agree"
+            },
+            {
+              "value": 6,
+              "label": "Strongly agree"
+            }
+          ],
+          "required": true,
+          "allow_pna": true
+        },
+        {
+          "id": "sfr_02",
+          "type": "likert",
+          "question": "Stopping to look at or listen to my surroundings tends to bore me",
+          "scale": [
+            {
+              "value": 1,
+              "label": "Strongly disagree"
+            },
+            {
+              "value": 2,
+              "label": "Disagree"
+            },
+            {
+              "value": 3,
+              "label": "Mildly disagree"
+            },
+            {
+              "value": 4,
+              "label": "Mildly agree"
+            },
+            {
+              "value": 5,
+              "label": "Agree"
+            },
+            {
+              "value": 6,
+              "label": "Strongly agree"
+            }
+          ],
+          "required": true,
+          "allow_pna": true
+        },
+        {
+          "id": "sfr_03",
+          "type": "likert",
+          "question": "I find it dull to pay attention to how ordinary things smell, taste or feel",
+          "scale": [
+            {
+              "value": 1,
+              "label": "Strongly disagree"
+            },
+            {
+              "value": 2,
+              "label": "Disagree"
+            },
+            {
+              "value": 3,
+              "label": "Mildly disagree"
+            },
+            {
+              "value": 4,
+              "label": "Mildly agree"
+            },
+            {
+              "value": 5,
+              "label": "Agree"
+            },
+            {
+              "value": 6,
+              "label": "Strongly agree"
+            }
+          ],
+          "required": true,
+          "allow_pna": true
+        },
+        {
+          "id": "sfr_04",
+          "type": "likert",
+          "question": "How my body feels from moment to moment doesn’t interest me much",
+          "scale": [
+            {
+              "value": 1,
+              "label": "Strongly disagree"
+            },
+            {
+              "value": 2,
+              "label": "Disagree"
+            },
+            {
+              "value": 3,
+              "label": "Mildly disagree"
+            },
+            {
+              "value": 4,
+              "label": "Mildly agree"
+            },
+            {
+              "value": 5,
+              "label": "Agree"
+            },
+            {
+              "value": 6,
+              "label": "Strongly agree"
+            }
+          ],
+          "required": true,
+          "allow_pna": true
+        },
+        {
+          "id": "sfr_09",
+          "type": "likert",
+          "question": "When I notice sounds around me or sensations in my body, it is usually because I am checking for a problem",
+          "scale": [
+            {
+              "value": 1,
+              "label": "Strongly disagree"
+            },
+            {
+              "value": 2,
+              "label": "Disagree"
+            },
+            {
+              "value": 3,
+              "label": "Mildly disagree"
+            },
+            {
+              "value": 4,
+              "label": "Mildly agree"
+            },
+            {
+              "value": 5,
+              "label": "Agree"
+            },
+            {
+              "value": 6,
+              "label": "Strongly agree"
+            }
+          ],
+          "required": true,
+          "allow_pna": true
+        },
+        {
+          "id": "sfr_05",
+          "type": "likert",
+          "question": "Once I know what something looks or sounds like, I stop paying attention to it",
+          "scale": [
+            {
+              "value": 1,
+              "label": "Strongly disagree"
+            },
+            {
+              "value": 2,
+              "label": "Disagree"
+            },
+            {
+              "value": 3,
+              "label": "Mildly disagree"
+            },
+            {
+              "value": 4,
+              "label": "Mildly agree"
+            },
+            {
+              "value": 5,
+              "label": "Agree"
+            },
+            {
+              "value": 6,
+              "label": "Strongly agree"
+            }
+          ],
+          "required": true,
+          "allow_pna": true
+        },
+        {
+          "id": "sfr_attn_disagree",
+          "type": "likert",
+          "question": "To show that you are reading each statement, please select “Disagree” for this one.",
+          "scale": [
+            {
+              "value": 1,
+              "label": "Strongly disagree"
+            },
+            {
+              "value": 2,
+              "label": "Disagree"
+            },
+            {
+              "value": 3,
+              "label": "Mildly disagree"
+            },
+            {
+              "value": 4,
+              "label": "Mildly agree"
+            },
+            {
+              "value": 5,
+              "label": "Agree"
+            },
+            {
+              "value": 6,
+              "label": "Strongly agree"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "sfr_06",
+          "type": "likert",
+          "question": "Familiar places have nothing new to offer my senses",
+          "scale": [
+            {
+              "value": 1,
+              "label": "Strongly disagree"
+            },
+            {
+              "value": 2,
+              "label": "Disagree"
+            },
+            {
+              "value": 3,
+              "label": "Mildly disagree"
+            },
+            {
+              "value": 4,
+              "label": "Mildly agree"
+            },
+            {
+              "value": 5,
+              "label": "Agree"
+            },
+            {
+              "value": 6,
+              "label": "Strongly agree"
+            }
+          ],
+          "required": true,
+          "allow_pna": true
+        },
+        {
+          "id": "sfr_07",
+          "type": "likert",
+          "question": "Spending time in the sensing mode does little for me",
+          "scale": [
+            {
+              "value": 1,
+              "label": "Strongly disagree"
+            },
+            {
+              "value": 2,
+              "label": "Disagree"
+            },
+            {
+              "value": 3,
+              "label": "Mildly disagree"
+            },
+            {
+              "value": 4,
+              "label": "Mildly agree"
+            },
+            {
+              "value": 5,
+              "label": "Agree"
+            },
+            {
+              "value": 6,
+              "label": "Strongly agree"
+            }
+          ],
+          "required": true,
+          "allow_pna": true
+        },
+        {
+          "id": "sfr_10",
+          "type": "likert",
+          "question": "When I notice sounds around me or sensations in my body, it is usually because they interest me",
+          "scale": [
+            {
+              "value": 1,
+              "label": "Strongly disagree"
+            },
+            {
+              "value": 2,
+              "label": "Disagree"
+            },
+            {
+              "value": 3,
+              "label": "Mildly disagree"
+            },
+            {
+              "value": 4,
+              "label": "Mildly agree"
+            },
+            {
+              "value": 5,
+              "label": "Agree"
+            },
+            {
+              "value": 6,
+              "label": "Strongly agree"
+            }
+          ],
+          "required": true,
+          "allow_pna": true
+        },
+        {
+          "id": "sfr_08",
+          "type": "likert",
+          "question": "When I have a spare moment, I use it to get something done",
+          "scale": [
+            {
+              "value": 1,
+              "label": "Strongly disagree"
+            },
+            {
+              "value": 2,
+              "label": "Disagree"
+            },
+            {
+              "value": 3,
+              "label": "Mildly disagree"
+            },
+            {
+              "value": 4,
+              "label": "Mildly agree"
+            },
+            {
+              "value": 5,
+              "label": "Agree"
+            },
+            {
+              "value": 6,
+              "label": "Strongly agree"
+            }
+          ],
+          "required": true,
+          "allow_pna": true
+        }
+      ]
+    }
+  ],
+  "interleave": {
+    "items": [
+      "sfr_01",
+      "sfr_02",
+      "sfr_03",
+      "sfr_04",
+      "sfr_05",
+      "sfr_06",
+      "sfr_07",
+      "sfr_08",
+      "sfr_09",
+      "sfr_10",
+      "sfr_attn_disagree"
+    ],
+    "page_sizes": [
+      11
+    ],
+    "pairs": [
+      [
+        "sfr_09",
+        "sfr_10"
+      ]
+    ],
+    "pair_min_gap": 4,
+    "anchored": {
+      "sfr_attn_disagree": {
+        "not_page_edge": true
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "sfr_01",
+      "source": "C1",
+      "role": "candidate",
+      "reverse_keyed": true,
+      "eligible_to_replace_u4": true,
+      "tests": "interest"
+    },
+    {
+      "id": "sfr_02",
+      "source": "C2",
+      "role": "candidate",
+      "reverse_keyed": true,
+      "eligible_to_replace_u4": true,
+      "tests": "enjoyment"
+    },
+    {
+      "id": "sfr_03",
+      "source": "C3",
+      "role": "candidate",
+      "reverse_keyed": true,
+      "eligible_to_replace_u4": true,
+      "tests": "enjoyment, the other senses"
+    },
+    {
+      "id": "sfr_04",
+      "source": "C4",
+      "role": "candidate",
+      "reverse_keyed": true,
+      "eligible_to_replace_u4": true,
+      "tests": "interest in the body"
+    },
+    {
+      "id": "sfr_05",
+      "source": "C5",
+      "role": "candidate",
+      "reverse_keyed": true,
+      "eligible_to_replace_u4": true,
+      "tests": "updating"
+    },
+    {
+      "id": "sfr_06",
+      "source": "C6",
+      "role": "candidate",
+      "reverse_keyed": true,
+      "eligible_to_replace_u4": true,
+      "tests": "exploring the ordinary"
+    },
+    {
+      "id": "sfr_07",
+      "source": "C7",
+      "role": "candidate",
+      "reverse_keyed": true,
+      "eligible_to_replace_u4": true,
+      "tests": "valuing; names the mode"
+    },
+    {
+      "id": "sfr_08",
+      "source": "C8",
+      "role": "candidate",
+      "reverse_keyed": true,
+      "eligible_to_replace_u4": true,
+      "tests": "the doing pole"
+    },
+    {
+      "id": "sfr_09",
+      "source": "C9",
+      "role": "candidate",
+      "reverse_keyed": true,
+      "eligible_to_replace_u4": true,
+      "tests": "vigilant noticing (Observing's other strand)"
+    },
+    {
+      "id": "sfr_10",
+      "source": "C10",
+      "role": "candidate",
+      "reverse_keyed": false,
+      "eligible_to_replace_u4": false,
+      "tests": "curious noticing (C9's partner)"
+    }
+  ],
+  "attention_checks": {
+    "sfr_attn_disagree": 2
+  },
+  "scoring": {
+    "method": "mean",
+    "reverse": "7 - x",
+    "reverse_items": [
+      "sfr_01",
+      "sfr_02",
+      "sfr_03",
+      "sfr_04",
+      "sfr_05",
+      "sfr_06",
+      "sfr_07",
+      "sfr_08",
+      "sfr_09"
+    ],
+    "note": "Not a scale. Ten candidate statements for the Study 2b follow-up (preregistration Appendix A): C1-C9 are eligible to replace U4 (sf2b_07) under rule R3; C10 is forward-keyed and tests motive with C9 (R4). Order per participant by `interleave`, seeded by schedule row and slug, recorded with the answers as _order.positions; C9 and C10 at least four positions apart, the check never first or last. \"Prefer not to answer\" is missing."
+  }
+}

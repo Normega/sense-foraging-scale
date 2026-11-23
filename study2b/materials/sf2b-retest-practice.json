@@ -1,0 +1,42 @@
+{
+  "slug": "sf2b-retest-practice",
+  "name": "Since the last study",
+  "questionnaire_type": "composable",
+  "instructions": "",
+  "pages": [
+    {
+      "id": "sfrp_p1",
+      "components": [
+        {
+          "id": "sfrp_change",
+          "type": "multiple_choice",
+          "question": "Since the last study (about two weeks ago), have you started, stopped or changed a regular practice such as meditation, yoga, prayer or spending time in nature?",
+          "options": [
+            {
+              "id": "no",
+              "label": "No",
+              "value": "no"
+            },
+            {
+              "id": "started",
+              "label": "Started",
+              "value": "started"
+            },
+            {
+              "id": "stopped",
+              "label": "Stopped",
+              "value": "stopped"
+            },
+            {
+              "id": "changed_freq",
+              "label": "Changed how often",
+              "value": "changed_freq"
+            }
+          ],
+          "required": true,
+          "allow_pna": true
+        }
+      ]
+    }
+  ]
+}

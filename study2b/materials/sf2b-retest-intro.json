@@ -1,0 +1,16 @@
+{
+  "slug": "sf2b-retest-intro",
+  "name": "Two ways of noticing",
+  "questionnaire_type": "composable",
+  "instructions": "People notice things in different ways. Our brains can toggle between two modes: a doing mode, which is goal-directed and uses knowledge we already have, and a sensing mode, which explores our sensory world to discover new things.\n\nIn the doing mode, we look or listen to accomplish something, like finding our keys, or checking out a body ache or a strange sound outside.\n\nIn the sensing mode, we look, listen, smell, taste or feel just out of curiosity, taking in whatever is there. Everyone does both at times, and neither is better. There are no right or wrong answers.",
+  "pages": [
+    {
+      "id": "intro_p1",
+      "components": []
+    }
+  ],
+  "source": {
+    "from_slug": "sf2b-vignettes",
+    "note": "The introduction of sf2b-vignettes alone (name and instructions copied unchanged), for the retest no-vignette arm, shown on the same instructions card. Collects nothing; \"Begin\" finishes the step (renderer change of 23 Nov 2026)."
+  }
+}
