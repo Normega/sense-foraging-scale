@@ -25,7 +25,13 @@ WITH es AS (
          (SELECT count(*) FROM session_diagnostics d WHERE d.schedule_id = ps.id AND d.kind = 'step_crash') AS step_crashes
     FROM study_enrollments e
     LEFT JOIN participant_schedule ps ON ps.participant_id = e.profile_id AND ps.study_id = e.study_id
+          -- Pinned 23 Nov 2026: Study 2b's own session only. The follow-up "Retest" session
+          -- (8cadd1cd-...) lives in the same study and is extracted by study2b/retest/.
+          AND ps.study_session_id = 'a6c21f35-a786-5bec-93eb-aebbe16f15d8'
    WHERE e.study_id = '1864d663-d01c-5d82-91f0-3047462470c3'
+     -- and only people enrolled before the follow-up existed: anyone refused at the cap
+     -- later leaves an empty enrollment in this study.
+     AND e.enrolled_at < '2026-11-21'
 )
 SELECT 'enrollment' AS source, es.participant, es.is_test, es.prolific_study_id, es.repository_consent,
        es.enrollment_status, es.consent_date, es.enrolled_at,
