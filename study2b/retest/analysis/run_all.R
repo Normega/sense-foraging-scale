@@ -20,6 +20,7 @@ for (thispack in packages) {
 
 Sys.setenv(SFR_IN_WINDOW = "0")
 source("study2b/retest/analysis/config.R")
+if (SFR$mode == "dryrun") stop("SFR_MODE=dryrun runs 01_prepare.R alone (README, \"Dry run\"), not the pipeline")
 steps <- c("01_prepare", "02_r1_icc", "03_r2_invariance", "04_r3_replacement", "05_r4_motive", "06_r5_arms")
 if (SFR$mode == "simulated") steps <- c("00_simulate", steps)
 if (SFR$mode == "permuted" && SFR$data == "simulated" && !file.exists(sfr_path("raw", "simulated_t2.json")))

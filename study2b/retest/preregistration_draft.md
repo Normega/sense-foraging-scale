@@ -53,7 +53,7 @@ One session, about 8 minutes in the vignette arm and 5–6 minutes in the other,
 7. **Debrief.**
 
 ### Randomization
-- **Arm:** 1:1 in seeded permuted blocks of four (two of each arm), drawn when the participant reaches the session's first step, in order of arrival. The draw is stable on reload and recorded with its time and position in the sequence. The seed is `[AT FILING]`.
+- **Arm:** 1:1 in seeded permuted blocks of four (two of each arm), drawn when the participant reaches the session's first step, in order of arrival. The draw is stable on reload and recorded with its time and position in the sequence. The seed is `sf2b-retest-2026-11-21` (`studies.design_seed`, set on the platform on 23 November 2026, before any participant was invited).
 - **Candidates' order:** seeded per participant, stable on reload and recorded with the answers. C9 and C10 are kept at least four positions apart, and the attention check never comes first or last. Because of these constraints, the orders are not equally likely; each statement's position is recorded and can be modelled.
 - **Invitation sample:** a simple random sample of approved Prolific submissions to Study 2b (main and pilot), drawn by script with a recorded seed.
 

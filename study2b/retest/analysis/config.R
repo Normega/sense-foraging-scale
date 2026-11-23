@@ -18,6 +18,13 @@
 #                dates stay real. SFR_DATA says which data are shuffled: "real" (the
 #                default: the soft launch) or "simulated" (checking the permuted path).
 #   "real"       the answers. Only after the follow-up's preregistration is filed.
+#   "dryrun"     01_prepare.R only: reads a STAFF dry-run extract (SFR_EXTRACT=<path>,
+#                extract.sql run against the retired dry-run study) to prove the real
+#                reader parses platform data. T1 is a small FAKE table built in 01 (never
+#                Study 2b's data); staff tests are kept so the join and the exclusions run.
+#                SFR_DATA_DIR must be set and must not be under radlab_data (scratch only).
+# SFR_EXTRACT (real, permuted, dryrun): the extract to read; default the newest
+#   raw/extract_*.json in SFR_DATA_DIR (required in dryrun).
 # SFR_ARM_EFFECT (simulated only): the planted arm difference in the 8's second-session
 #   observed score, in first-session SDs (default 0). Output tag "simulated_arm<x>".
 # SFR_IN_WINDOW=1: the sensitivity analysis (Section 5, "Data exclusion"): participants
@@ -47,12 +54,19 @@ for (thispack in packages) {
 SFR_ROOT <- "study2b/retest/analysis"
 local({
   mode <- Sys.getenv("SFR_MODE", "simulated")
-  stopifnot(mode %in% c("simulated", "permuted", "real"))
+  stopifnot(mode %in% c("simulated", "permuted", "real", "dryrun"))
   data <- if (mode == "permuted") Sys.getenv("SFR_DATA", "real") else if (mode == "simulated") "simulated" else "real"
   stopifnot(data %in% c("simulated", "real"))
   dir <- Sys.getenv("SFR_DATA_DIR", "F:/radlab_data/sf_study2b_retest")
   # Study 2b's config reads these when it is sourced, below.
-  if (data == "simulated") {
+  if (mode == "dryrun") {
+    # Staff dry-run data only, written to scratch; Study 2b's folder is never pointed at.
+    if (!nzchar(Sys.getenv("SFR_DATA_DIR"))) stop("SFR_MODE=dryrun needs SFR_DATA_DIR (a scratch folder, never radlab_data)")
+    if (grepl("radlab_data", normalizePath(dir, winslash = "/", mustWork = FALSE), ignore.case = TRUE))
+      stop("SFR_MODE=dryrun: SFR_DATA_DIR must not be under radlab_data")
+    if (!nzchar(Sys.getenv("SFR_EXTRACT"))) stop("SFR_MODE=dryrun needs SFR_EXTRACT=<the dry-run extract's JSON>")
+    Sys.setenv(SF2B_MODE = "simulated", SF2B_DATA_DIR = file.path(dir, "no_t1"))
+  } else if (data == "simulated") {
     Sys.setenv(SF2B_MODE = "simulated", SF2B_DATA_DIR = file.path(dir, "sim_t1"))
   } else {
     # PREREG: in permuted mode T1 comes from Study 2b's PERMUTED prepared object, so a
@@ -109,18 +123,27 @@ SFR <- list(
   min_answered = c(sf8 = 7, sf7 = 6, sf10 = 9),
   boot       = as.integer(Sys.getenv("SFR_BOOT", "2000"))
 )
-stopifnot(SFR$mode %in% c("simulated", "permuted", "real"), is.finite(SFR$arm_effect))
+stopifnot(SFR$mode %in% c("simulated", "permuted", "real", "dryrun"), is.finite(SFR$arm_effect))
 if (SFR$mode != "simulated" && SFR$arm_effect != 0) stop("SFR_ARM_EFFECT is for simulated mode only")
 SFR$tag <- switch(SFR$mode,
   simulated = if (SFR$arm_effect != 0) sprintf("simulated_arm%s", format(SFR$arm_effect)) else "simulated",
   permuted  = if (SFR$data == "simulated") "permuted_sim" else "permuted",
-  real      = "real")
+  real      = "real",
+  dryrun    = "dryrun")
 if (SFR$in_window) SFR$tag <- paste0(SFR$tag, "_in_window")
 # Safety: a simulated T1 must never be written to, or read from, Study 2b's real folder.
 if (SFR$data == "simulated") stopifnot(normalizePath(SF2B$data_dir, mustWork = FALSE) ==
                                          normalizePath(file.path(SFR$data_dir, "sim_t1"), mustWork = FALSE))
 
 sfr_path <- function(...) file.path(SFR$data_dir, ...)
+# The extract the real reader reads (01_prepare.R): SFR_EXTRACT, else the newest raw/extract_*.json.
+sfr_extract_file <- function() {
+  f <- Sys.getenv("SFR_EXTRACT", "")
+  if (nzchar(f)) { if (!file.exists(f)) stop("SFR_EXTRACT=", f, ": no such file"); return(f) }
+  f <- tail(sort(list.files(sfr_path("raw"), "^extract_.*\\.json$", full.names = TRUE)), 1)
+  if (!length(f)) stop("no raw/extract_*.json in ", sfr_path("raw"), ": run extract.sql first (README)")
+  f
+}
 sfr_out <- function(..., tag = SFR$tag) {
   d <- sfr_path("output", tag); dir.create(d, recursive = TRUE, showWarnings = FALSE)
   file.path(d, ...)

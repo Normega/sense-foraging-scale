@@ -8,8 +8,11 @@ Study 2b's own code is reused, not copied: `config.R` sources `study2b/analysis/
 
 - **Where:** `SFR_DATA_DIR` (default `F:/radlab_data/sf_study2b_retest`), local and unsynced: `raw/` (the follow-up's export; `simulated_t2*.json`), `sim_t1/` (Study 2b's simulated world, simulated runs only), `derived/` (R objects per tag), `output/<tag>/`.
 - **T1** is Study 2b's prepared object, read through Study 2b's own `config.R`: `sf2b_derived("sf2b")` under `SF2B_DATA_DIR` (real mode: Study 2b's folder, default `F:/radlab_data/sf_study2b`, mode `real`; permuted mode: Study 2b's `permuted` object). Its exclusions are Study 2b's: only its analysable participants have T1 rows. Joined on the participant code (the follow-up lands in the same 2b enrollment).
-- **T2, real:** `01_prepare.R`'s `sfr_read_real_t2()` is a **stub that stops**: the export format is not known yet. It must return the rows the simulator writes: one `session` row per participant (`participant`, `is_test`, `arm`, `t1_started_at`, `t2_started_at`, `session_completed`) and one `questionnaire` row per submission (`participant`, `slug`, `received_at`, `resubmission_of`, `responses`). The export therefore has to carry both sessions' start times.
-- **Instrument ids** (`config.R`, checked by `sfr_check_materials()` against `study2b/materials/`; a mismatch stops the run, a missing file stops a real run): `sf2b-retest-candidates` (`sfr_01`–`sfr_10`, C1–C9 reverse-keyed, C10 forward; check `sfr_attn_disagree`, correct value 2), `sf2b-ffmq-observing` (`ffmq_01`, `ffmq_06`, `ffmq_11`), `sf2b-retest-practice` (`sfrp_change`: no / started / stopped / changed_freq). The scale at T2 is `sf2b-scale`, unchanged. The arm and both sessions' start times are expected on the session record (the export's shape is not yet fixed).
+- **T2, pull:** `extract.sql`, read-only, through the Supabase CLI from the radlab checkout:
+  `npx supabase db query --linked --output-format json -f <path>/extract.sql > F:/radlab_data/sf_study2b_retest/raw/extract_<date>.json`.
+  The study and the two sessions are named once, in its `params` CTE (real: study `1864d663…`, retest session `8cadd1cd…`, first session `a6c21f35…`; arm node `sf2b_retest_vignettes`). One row per fact, `source` = `enrollment` (every enrollment: `is_test`, the first session's start), `schedule` (each retest schedule row: status, created, completed, the retest's start), `assignment` (the arm draw: arm, `draw_index`, `assigned_at`), `questionnaire` (every retest submission with `step_index`, `received_at`, `completed_at`, `resubmission_of`, `presentation_format` and the answers with `_order` and `_timing`), `step` (the retest's step timings). It never touches `external_identities` or any Prolific id; the first session's answers come from Study 2b's own pipeline.
+- **T2, read:** `01_prepare.R`'s `sfr_read_real_t2()` (real, permuted and dryrun modes) reads `SFR_EXTRACT`, else the newest `raw/extract_*.json`, into the rows the simulator writes: one `session` row per **opened** retest (a step entered or a questionnaire submitted; scheduled-but-never-opened rows are counted, not analysed) and one `questionnaire` row per submission. Both sessions' starts follow Study 2b's definition (decision 45): the earliest step entry, the first session falling back to `enrolled_at`. "Prefer not to answer" is stored by the platform as the string `"pna"` (missing; counted per candidate). It writes `01_extract.csv` (enrollments, retest rows opened / never opened / completed, arm draws, draws made before the person's retest row existed, submissions, flagged resubmissions) and `01_unread.csv` (answers that are neither a number nor `"pna"`, and response keys not read; should be empty). It stops on two enrollments with one code, two retest rows or two draws for one person, an arm other than `vignettes` / `no_vignettes`, or a submission on no opened retest.
+- **Instrument ids** (`config.R`, checked by `sfr_check_materials()` against `study2b/materials/`; a mismatch stops the run, a missing file stops a real run): `sf2b-retest-candidates` (`sfr_01`–`sfr_10`, C1–C9 reverse-keyed, C10 forward; check `sfr_attn_disagree`, correct value 2; presented positions 1–11 from `_order.positions`, kept as `cand_positions`), `sf2b-ffmq-observing` (`ffmq_01`, `ffmq_06`, `ffmq_11`), `sf2b-retest-practice` (`sfrp_change`: no / started / stopped / changed_freq, stored as `{option_id, value}`). The scale at T2 is `sf2b-scale`, unchanged.
 
 ## Modes (`SFR_MODE`)
 
@@ -18,6 +21,20 @@ Study 2b's own code is reused, not copied: `config.R` sources `study2b/analysis/
 | `simulated` | T1 = Study 2b's simulator, run into `sim_t1/`; T2 from known values (`00_simulate.R`) | `simulated`; with `SFR_ARM_EFFECT=0.4`, `simulated_arm0.4` |
 | `permuted` | every item's answers (T1 scale, every T1 validity measure, T2 scale, candidates with their "Prefer not to answer", T2 Observing) shuffled across the participants who answered that questionnaire; arm, dates, checks and exclusions real. `SFR_DATA=real` (default, the soft launch) or `simulated` | `permuted`, `permuted_sim` |
 | `real` | the answers. **Only after the registration is filed** | `real` |
+| `dryrun` | `01_prepare.R` alone, on the staff dry-run study's extract (`SFR_EXTRACT`), with a small fake T1 (never Study 2b's data); staff tests kept so the join and exclusions run. `SFR_DATA_DIR` must be set and not under `radlab_data` | `dryrun` |
+
+### Dry run (repeatable check of the real reader)
+
+The retired staff dry-run study (`365bf0af…`, "Sense Foraging Study 2b retest (DRY RUN, staff only) (RETIRED)": retest session `471fe9f1…`, a stub entry session `117455e8…` standing in for the first session) has real platform rows. Swap the three ids in `params` and pull into scratch (never the repo, never `radlab_data`), then run 01 alone:
+
+```
+sed -e '/::uuid AS/ { s/1864d663-d01c-5d82-91f0-3047462470c3/365bf0af-5bf1-54e9-9011-fd4aa5427c02/; s/8cadd1cd-06be-527a-b3d8-f651d9930832/471fe9f1-282b-5695-910a-e1e7d015cb45/; s/a6c21f35-a786-5bec-93eb-aebbe16f15d8/117455e8-95b0-5352-871c-ddf49a9b14cc/ }' \
+  study2b/retest/analysis/extract.sql > <scratch>/extract_dryrun.sql
+(cd <radlab checkout> && npx supabase db query --linked --output-format json -f <scratch>/extract_dryrun.sql > <scratch>/extract_dryrun.json)
+SFR_MODE=dryrun SFR_DATA_DIR=<scratch>/out SFR_EXTRACT=<scratch>/extract_dryrun.json Rscript study2b/retest/analysis/01_prepare.R
+```
+
+The fake T1 holds the vignette arm's codes and one code not in the follow-up, so the join runs both ways. On 23 November 2026 the extract held 28 rows (6 enrollments, 3 retest schedule rows, 4 arm draws, 7 submissions, 8 step rows) and 01 gave: 3 follow-up sessions (2 vignette arm, 1 not), 1 analysable (the vignette-arm completer), 1 excluded as not in T1 (the no-vignette starter), 1 excluded for no T2 scale (the vignette starter, who stopped after the vignettes); 3 enrollments with no retest row, 1 of whom completed the stub; `01_unread.csv` empty. The draws were made at the stub session, before any retest row existed (see `01_extract.csv`).
 
 `SFR_IN_WINDOW=1` is the registered sensitivity analysis (intervals outside 14–21 days left out), tag `<tag>_in_window`; `run_all.R` runs it after the primary run, and `09_report.R` reports both.
 
@@ -51,7 +68,9 @@ On simulated data, 21 November 2026 (seed 20261203; Study 2b's simulator at its 
 
 ## Readings of the preregistration (search the scripts for `PREREG:`)
 
-- **Instrument ids (config).** As in the materials of 21 November 2026; the arm's and the session dates' field names on the export are still to be fixed (01's reader stub).
+- **Instrument ids (config).** As in the materials of 21 November 2026.
+- **Follow-up session (01, reader).** A retest schedule row counts once it was opened (a step entered or a questionnaire submitted); a row scheduled and never opened is counted in `01_extract.csv`, not in the flow.
+- **Session starts (01, extract).** Study 2b's definition (decision 45) for both: the earliest step entry (`participant_step_timings.entered_at`, stamped by the participant's browser); the first session falls back to `enrolled_at`, the retest to its earliest submission.
 - **Permuted T1 (config).** A permuted run reads Study 2b's *permuted* prepared object, so it never holds real first-session answers, and shuffles again within the follow-up's sample.
 - **No T2 scale (01).** Excluded and counted; Section 5 does not list it, but nothing can be analysed without it.
 - **Interval (01).** Whole calendar days (UTC) between the two sessions' starts: 6 December after 15 November is day 21, inside the window (Section 3's stopping rule).
