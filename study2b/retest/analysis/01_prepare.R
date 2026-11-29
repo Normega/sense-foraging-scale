@@ -76,7 +76,7 @@ chr <- function(v) if (is.null(v) || is.list(v)) NA_character_ else as.character
 #             of ANY session of a study with the slot (the dry run drew at its stub session),
 #             so 01_extract.csv counts draws made before the retest's schedule row existed.
 # It stops on anything it cannot place: an unknown source, one code on two enrollments, two
-# retest schedule rows or two draws for one person, a submission on no opened retest.
+# opened retest schedule rows or two draws for one person, a submission on no opened retest.
 sfr_read_real_t2 <- function(file) {
   x <- fromJSON(file, simplifyVector = FALSE)
   rows <- if (!is.null(names(x)) && "rows" %in% names(x)) x$rows else x
@@ -95,7 +95,14 @@ sfr_read_real_t2 <- function(file) {
                assigned_at = chr(r$assigned_at)),
              data.table(participant = character(), arm = character(), draw_index = integer(), assigned_at = character()))
   if (anyDuplicated(ENR$participant)) stop(basename(file), ": a participant code on more than one enrollment")
-  if (anyDuplicated(SCH$participant)) stop(basename(file), ": a participant with more than one retest schedule row; decide which counts before reading")
+  # PREREG: a second retest schedule row that was never opened (no step entered, no submission) is
+  # not a follow-up session (the reading above) and is counted, not analysed. Seen once, 29 Nov 2026:
+  # two rows created 52 ms apart by one join (a double request to auto-enroll); one opened and
+  # completed, the other empty. Two OPENED rows for one person still stop the run.
+  if (anyDuplicated(SCH[!is.na(t2_started_at)]$participant))
+    stop(basename(file), ": a participant with more than one opened retest schedule row; decide which counts before reading")
+  dup_unopened <- SCH[is.na(t2_started_at) & participant %in% SCH[!is.na(t2_started_at)]$participant]
+  if (nrow(dup_unopened)) sfr_log(nrow(dup_unopened), " never-opened duplicate retest schedule row(s) beside an opened one: counted, not analysed")
   if (anyDuplicated(ASG$participant)) stop(basename(file), ": a participant with more than one arm draw")
   if (any(!ASG$arm %in% c("vignettes", "no_vignettes")))
     stop(basename(file), ": arm values ", paste(setdiff(unique(ASG$arm), c("vignettes", "no_vignettes")), collapse = ", "))

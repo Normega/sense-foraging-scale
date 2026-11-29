@@ -36,6 +36,18 @@ SFR_MODE=dryrun SFR_DATA_DIR=<scratch>/out SFR_EXTRACT=<scratch>/extract_dryrun.
 
 The fake T1 holds the vignette arm's codes and one code not in the follow-up, so the join runs both ways. On 23 November 2026 the extract held 28 rows (6 enrollments, 3 retest schedule rows, 4 arm draws, 7 submissions, 8 step rows) and 01 gave: 3 follow-up sessions (2 vignette arm, 1 not), 1 analysable (the vignette-arm completer), 1 excluded as not in T1 (the no-vignette starter), 1 excluded for no T2 scale (the vignette starter, who stopped after the vignettes); 3 enrollments with no retest row, 1 of whom completed the stub; `01_unread.csv` empty. The draws were made at the stub session, before any retest row existed (see `01_extract.csv`).
 
+### Permuted check on the collected data (29 November 2026)
+
+Study 2b's own permuted object (`F:/radlab_data/sf_study2b/derived/sf2b_permuted.rds`) dates from its 13 November soft launch and holds only the pilot, so a permuted run against it analyses only the 29 retest participants from the pilot. For a full-size check, a permuted Study 2b object was built from the complete 2b data in a separate folder, leaving Study 2b's files untouched:
+
+```
+(cd <radlab checkout> && npx supabase db query --linked --output-format json -f <repo>/study2b/analysis/extract.sql > F:/radlab_data/sf_study2b_permfull/raw/extract_20261129.json)   # strip a BOM if the shell adds one
+SF2B_MODE=permuted SF2B_DATA_DIR=F:/radlab_data/sf_study2b_permfull Rscript study2b/analysis/01_prepare.R
+SFR_MODE=permuted SF2B_DATA_DIR=F:/radlab_data/sf_study2b_permfull SFR_EXTRACT=F:/radlab_data/sf_study2b_retest/raw/extract_20261129.json Rscript study2b/retest/analysis/run_all.R
+```
+
+Result: runs end to end (about 4 minutes). 300 follow-up sessions, 4 excluded by Study 2b's exclusions, 296 analysable (147 vignette arm, 149 without), 1 flagged for one failed check, intervals 14–16 days, `01_unread.csv` empty. The extract also held one never-opened duplicate retest row (two rows made 52 ms apart by one join); 01 now counts it and analyses the opened row (a `PREREG:` reading). The real run reads `sf2b_real.rds`, Study 2b's primary object (every participant).
+
 `SFR_IN_WINDOW=1` is the registered sensitivity analysis (intervals outside 14–21 days left out), tag `<tag>_in_window`; `run_all.R` runs it after the primary run, and `09_report.R` reports both.
 
 ## Steps (`run_all.R`, from the repo root)
@@ -69,7 +81,7 @@ On simulated data, 21 November 2026 (seed 20261203; Study 2b's simulator at its 
 ## Readings of the preregistration (search the scripts for `PREREG:`)
 
 - **Instrument ids (config).** As in the materials of 21 November 2026.
-- **Follow-up session (01, reader).** A retest schedule row counts once it was opened (a step entered or a questionnaire submitted); a row scheduled and never opened is counted in `01_extract.csv`, not in the flow.
+- **Follow-up session (01, reader).** A retest schedule row counts once it was opened (a step entered or a questionnaire submitted); a row scheduled and never opened is counted in `01_extract.csv`, not in the flow. A never-opened second row beside an opened one (a double join request) is therefore counted, not analysed; two opened rows for one person stop the run.
 - **Session starts (01, extract).** Study 2b's definition (decision 45) for both: the earliest step entry (`participant_step_timings.entered_at`, stamped by the participant's browser); the first session falls back to `enrolled_at`, the retest to its earliest submission.
 - **Permuted T1 (config).** A permuted run reads Study 2b's *permuted* prepared object, so it never holds real first-session answers, and shuffles again within the follow-up's sample.
 - **No T2 scale (01).** Excluded and counted; Section 5 does not list it, but nothing can be analysed without it.
