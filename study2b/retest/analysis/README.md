@@ -101,3 +101,11 @@ On simulated data, 21 November 2026 (seed 20261203; Study 2b's simulator at its 
 - **R5a (05).** Arm coded 1 = no vignettes; SD = T1 SD over the participants in the model, both arms.
 - **Agreement mean by arm (06).** 24's means model (intercepts fixed 0; S and RI means free in the no-vignette arm), only when R5b holds.
 - **Sensitivity (run_all).** The interval sensitivity analysis reruns R1–R5 in full.
+
+## Exploratory, after the one real-mode run (29 November 2026; not registered)
+
+- **`x01_c3_swap`:** the 8, the 7 and the 8 with C3 in U4's place, against FFMQ Observing (first occasion, inside the FFMQ-15; second occasion, alone), with a paired bootstrap of the difference (1,000 resamples). Swapping a statement barely moves the overlap (latent r .745 vs .734; same-occasion .864 vs .843).
+- **`x02_selection_and_seven`:** (A) an optimism bootstrap (1,000 resamples) of the rule that favoured C3, R3 with criterion 4 set aside: C3's loading corrected for selection is .59 (apparent .60), but the rule picks C3 in only 22% of resamples (none in 53%). (B) Study 2b's H1 model and rule on the 7, the 8 and 8-C3 at both occasions: the 7 meets the rule at both (CFI .99; weakest loading .49), the 8 fails it at the second occasion (U4 loads .12). It also reads Study 2b's own fits of the 7 (n = 720) and the retest ICCs.
+- Study 2b's **`35_exploratory_practice_moderation`** (in `study2b/analysis/`) uses Study 2b's sample only: practice as a moderator of the 7's and Observing's correlations.
+
+`SFR_MODE=real Rscript study2b/retest/analysis/x02_selection_and_seven.R` (about 12 minutes on 20 workers).
