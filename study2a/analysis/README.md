@@ -51,3 +51,10 @@ Where the text does not settle a detail, the code takes one reading and marks it
 - **Reliability (08):** every content factor of the primary model, over the statements defining it; model-based omega with agreement and cross-loadings as error (Study 2's formula).
 - **Selection (09):** .40 is the only hard minimum; "qualifies" = primary ≥ .40, rules 2–3 met. Candidates are ranked: qualifies, agreement unflagged, (if V failed) not naming a mode, ≥ .50, loading. Qualifying, unflagged short-form statements (source `sf6_*`) are kept first; the factor is filled to six with qualifying statements, then to five with any; a look-alike partner of a kept statement is skipped; reverse-keyed statements are swapped in for the lowest-ranked non-short-form forward ones until two are kept, where two qualify.
 - **Trial score (11):** the mean of its 10 statements in Study 1 wording, of those answered.
+
+## Exploratory, after the registered analyses of 2a and 2b (not registered)
+
+- **`24_exploratory_sfs7_fit`** (card ED9, decision party on the simulated peer review, 30 November 2026): Study 2b's H1 model and rule (`sf2b_h1`, unchanged) on the 7 and the 8 in 2a's answers, statements mapped by `sf2a_id`. In-sample: the statements were chosen on these data. The 8 reproduces 21 and 2b's 34 (CFI .985, RMSEA .061; 21's G-model omega .838, 2b's formula .849); the 7 meets the rule (CFI .988, RMSEA .065, weakest loading .56, omega .83, alpha .81). Writes `24_sfs7_fit.csv`, `24_loadings.csv`, `24_exploratory_sfs7_fit.json`.
+- **`25_exploratory_access_valuing`** (card EO1): 13's Access-Valuing models refitted unchanged and written, which 13 only printed and 22 typed in. Latent r .793 [.738, .847] (lavaan returns it as -.793 because Access is oriented by a reverse-keyed first statement; written in the keyed direction); two factors CFI .943, one factor .911. Writes `25_access_valuing.csv`, `25_fit.csv`, `25_exploratory_access_valuing.json`.
+
+`SF2A_MODE=real Rscript study2a/analysis/24_exploratory_sfs7_fit.R` (seconds; `config.R` loads EFAtools, which on this machine is installed only for R 4.6).
