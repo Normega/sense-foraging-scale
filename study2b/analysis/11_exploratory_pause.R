@@ -113,7 +113,10 @@ ts_parse <- function(x) {   # as 01_prepare.R
 raw_file <- sf2b_path("raw", A$extraction)
 stopifnot(file.exists(raw_file))
 TM <- local({
-  rows <- fromJSON(raw_file, simplifyVector = FALSE)$rows
+  # The Supabase CLI wrote {"rows": [...]} until late 2026 and now writes a bare array; read both
+  # (the retest's reader, 01_prepare.R, already does).
+  x_raw <- fromJSON(raw_file, simplifyVector = FALSE)
+  rows <- if (!is.null(names(x_raw)) && "rows" %in% names(x_raw)) x_raw$rows else x_raw
   rows <- Filter(function(r) isTRUE(r$participant %in% M$participant) &&
                    (identical(r$source, "step") || (identical(r$source, "questionnaire") && identical(r$slug, "sf2b-pause"))), rows)
   st <- rbindlist(lapply(Filter(function(r) identical(r$source, "step"), rows), function(r)

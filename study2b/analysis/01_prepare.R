@@ -22,7 +22,10 @@ source("study2b/analysis/sf2b_models.R")
 D <- sf2b_definitions()
 
 raw_file <- sf2b_raw_file()
-rows <- fromJSON(raw_file, simplifyVector = FALSE)$rows
+# The Supabase CLI wrote {"rows": [...]} until late 2026 and now writes a bare array; read both
+# (the retest's reader, 01_prepare.R, already does).
+x_raw <- fromJSON(raw_file, simplifyVector = FALSE)
+rows <- if (!is.null(names(x_raw)) && "rows" %in% names(x_raw)) x_raw$rows else x_raw
 sf2b_log("extraction: ", basename(raw_file), ", ", length(rows), " rows")
 
 ts_parse <- function(x) {
