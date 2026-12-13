@@ -15,9 +15,9 @@
   3. **Valuing and savouring:** valuing time in the sensing mode, and its felt reward.
   4. **Letting be:** versus needing to know or add meaning; carried largely by reversed items together with item 21.
 - **General agreement (random-intercept factor):** about 10% of each item's variance. It explains the "reversed-items factor" that appears when agreement is not modelled.
-- **General factor:** ω_h = .70, ω_total = .93.
+- **General factor:** ω_h = .54 for the pool (corrected 12 October 2026 from .70, which `psych::omega`'s re-reversal of keyed items had inflated; see `analysis/README.md`, "Correction").
 - **Proposed short form:** 17 items. Ordinal α .85 (Access) and about .66 for the three 4-item subscales.
-- **Practitioners vs never-practitioners:** no difference on any factor (|d| ≤ .16).
+- **Practitioners vs never-practitioners (exploratory):** current practitioners scored higher on Access (d = 0.72 [0.51, 0.93]) and on Valuing and savouring (d = 1.22 [1.01, 1.42]), not on the other two factors (manuscript Supplement S2).
 - **Robustness:** the structure holds without flagged respondents, without translating respondents, and on positive items alone (congruence .84–1.00).
 
 ## Short form (decided 2026-10-11)
